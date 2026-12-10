@@ -9,6 +9,9 @@ on:
     branches:
       - "**"
 
+permissions:
+  contents: read
+
 jobs:
   test-cells-ubuntu:
     runs-on: ubuntu-latest
@@ -36,7 +39,9 @@ jobs:
           apt-get install -y git
 
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
 
       - name: Set git safe directory
         run: |
@@ -64,14 +69,14 @@ jobs:
             cmake \
             libboost-all-dev \
             libpetsc-real-dev \
-            libvtk${{ env.VTK_VERSION }}-dev \
+            libvtk${VTK_VERSION}-dev \
             mpi-default-bin \
             mpi-default-dev \
             pipx \
             python3-mpi4py \
             python3-petsc4py-real \
             python3-pip \
-            python3-vtk${{ env.VTK_VERSION }}
+            python3-vtk${VTK_VERSION}
 
           pipx ensurepath
 
@@ -99,14 +104,14 @@ jobs:
             git \
             libboost-all-dev \
             libpetsc-real-dev \
-            libvtk${{ env.VTK_VERSION }}-dev \
+            libvtk${VTK_VERSION}-dev \
             mpi-default-bin \
             mpi-default-dev \
             pipx \
             python3-mpi4py \
             python3-petsc4py-real \
             python3-pip \
-            python3-vtk${{ env.VTK_VERSION }}
+            python3-vtk${VTK_VERSION}
 
       - name: Install cppwg
         run: pipx install .
