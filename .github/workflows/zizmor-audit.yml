@@ -31,6 +31,8 @@ jobs:
           persist-credentials: false
 
       - name: Run zizmor (upload to code scanning)
+        # Pull requests from forks get a read-only token, so cannot upload to code scanning
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
         uses: zizmorcore/zizmor-action@53290badfa369cb0bf7ad16342cb62c2fa47ac7b # v0.8.0
         with:
           inputs: .github/workflows
